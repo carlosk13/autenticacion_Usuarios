@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CompuPartes - Administrador</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <script src="sesion.js"></script>
+  <script>
+    var sesion = obtenerSesion();
+    if (!sesion || sesion.tipo !== "administrador") {
+      window.location.href = "index.html";
+    }
+  </script>
+
+  <header>
+    <div class="nombre-tienda">CompuPartes</div>
+    <div class="info-usuario" id="info-usuario"></div>
+    <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
+  </header>
+
+  <div class="contenido">
+    <div class="bienvenida">
+      <h2 id="saludo"></h2>
+      <p>Panel de Administración</p>
+    </div>
+
+    <div class="seccion">
+      <h3>Resumen del sistema</h3>
+      <div class="stats">
+        <div class="stat-item">
+          <div class="numero">3</div>
+          <div class="etiqueta">Usuarios registrados</div>
+        </div>
+        <div class="stat-item">
+          <div class="numero">12</div>
+          <div class="etiqueta">Productos en catálogo</div>
+        </div>
+        <div class="stat-item">
+          <div class="numero">5</div>
+          <div class="etiqueta">Ventas del día</div>
+        </div>
+        <div class="stat-item">
+          <div class="numero">$8,450</div>
+          <div class="etiqueta">Ingresos del mes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seccion">
+      <h3>Usuarios del sistema</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Nombre</th>
+            <th>Tipo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>admin1</td>
+            <td>Carlos Mendoza</td>
+            <td><span class="badge badge-administrador">Administrador</span></td>
+          </tr>
+          <tr>
+            <td>vendedor1</td>
+            <td>Laura Pérez</td>
+            <td><span class="badge badge-vendedor">Vendedor</span></td>
+          </tr>
+          <tr>
+            <td>cliente1</td>
+            <td>José García</td>
+            <td><span class="badge badge-cliente">Cliente</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="seccion">
+      <h3>Últimas ventas registradas</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Folio</th>
+            <th>Producto</th>
+            <th>Vendedor</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#0041</td>
+            <td>Memoria RAM 8GB DDR4</td>
+            <td>Laura Pérez</td>
+            <td>$850.00</td>
+          </tr>
+          <tr>
+            <td>#0040</td>
+            <td>Teclado mecánico USB</td>
+            <td>Laura Pérez</td>
+            <td>$650.00</td>
+          </tr>
+          <tr>
+            <td>#0039</td>
+            <td>Disco SSD 240GB</td>
+            <td>Laura Pérez</td>
+            <td>$1,100.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("saludo").textContent     = "Bienvenido, " + sesion.nombre;
+    document.getElementById("info-usuario").textContent = "Administrador: " + sesion.nombre;
+  </script>
+
+</body>
+</html>

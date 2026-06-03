@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CompuPartes - Vendedor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <script src="sesion.js"></script>
+  <script>
+    var sesion = obtenerSesion();
+    if (!sesion || sesion.tipo !== "vendedor") {
+      window.location.href = "index.html";
+    }
+  </script>
+
+  <header>
+    <div class="nombre-tienda">CompuPartes</div>
+    <div class="info-usuario" id="info-usuario"></div>
+    <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
+  </header>
+
+  <div class="contenido">
+    <div class="bienvenida">
+      <h2 id="saludo"></h2>
+      <p>Panel de Vendedor</p>
+    </div>
+
+    <div class="seccion">
+      <h3>Catálogo de productos</h3>
+      <ul class="producto-lista">
+        <li><span>Monitor LED 24"</span>         <span class="precio">$3,200.00</span></li>
+        <li><span>Teclado mecánico USB</span>     <span class="precio">$650.00</span></li>
+        <li><span>Mouse inalámbrico</span>        <span class="precio">$320.00</span></li>
+        <li><span>Memoria RAM 8GB DDR4</span>     <span class="precio">$850.00</span></li>
+        <li><span>Disco SSD 240GB</span>          <span class="precio">$1,100.00</span></li>
+        <li><span>Tarjeta gráfica GTX 1650</span> <span class="precio">$5,400.00</span></li>
+        <li><span>Fuente de poder 500W</span>     <span class="precio">$780.00</span></li>
+        <li><span>Gabinete ATX</span>             <span class="precio">$950.00</span></li>
+      </ul>
+    </div>
+
+    <div class="seccion">
+      <h3>Registrar venta</h3>
+      <div class="campo">
+        <label>Producto</label>
+        <select id="producto" style="width:100%; padding:8px; border:1px solid #bbb; border-radius:4px; font-size:14px;">
+          <option value="">-- Selecciona un producto --</option>
+          <option>Monitor LED 24"</option>
+          <option>Teclado mecánico USB</option>
+          <option>Mouse inalámbrico</option>
+          <option>Memoria RAM 8GB DDR4</option>
+          <option>Disco SSD 240GB</option>
+          <option>Tarjeta gráfica GTX 1650</option>
+          <option>Fuente de poder 500W</option>
+          <option>Gabinete ATX</option>
+        </select>
+      </div>
+      <div class="campo" style="display:flex; gap:12px;">
+        <div style="flex:1;">
+          <label>Cantidad</label>
+          <input type="number" id="cantidad" min="1" value="1" style="width:100%; padding:8px; border:1px solid #bbb; border-radius:4px; font-size:14px;">
+        </div>
+        <div style="flex:2;">
+          <label>Cliente</label>
+          <input type="text" id="clienteVenta" placeholder="Nombre del cliente" style="width:100%; padding:8px; border:1px solid #bbb; border-radius:4px; font-size:14px;">
+        </div>
+      </div>
+      <button class="btn" style="width:auto; padding:8px 20px;" onclick="registrarVenta()">Registrar venta</button>
+      <div id="mensajeVenta" style="margin-top:10px; font-size:13px; color:green;"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("saludo").textContent      = "Bienvenida, " + sesion.nombre;
+    document.getElementById("info-usuario").textContent = "Vendedor: " + sesion.nombre;
+
+    function registrarVenta() {
+      var producto  = document.getElementById("producto").value;
+      var cantidad  = document.getElementById("cantidad").value;
+      var cliente   = document.getElementById("clienteVenta").value.trim();
+      var msg       = document.getElementById("mensajeVenta");
+
+      if (!producto || !cliente) {
+        msg.style.color = "red";
+        msg.textContent = "Completa todos los campos para registrar la venta.";
+        return;
+      }
+
+      msg.style.color = "green";
+      msg.textContent = "Venta registrada: " + cantidad + "x " + producto + " para " + cliente + ".";
+      document.getElementById("producto").value      = "";
+      document.getElementById("cantidad").value      = "1";
+      document.getElementById("clienteVenta").value  = "";
+    }
+  </script>
+
+</body>
+</html>

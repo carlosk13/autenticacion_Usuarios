@@ -1,0 +1,267 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  color: #333;
+}
+
+/* ── Login ── */
+.login-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.login-titulo {
+  font-size: 20px;
+  color: #1e3a5f;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.login-titulo span {
+  display: block;
+  font-size: 13px;
+  font-weight: normal;
+  color: #777;
+  margin-top: 4px;
+}
+
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  width: 340px;
+}
+
+.card h2 {
+  margin-bottom: 18px;
+  font-size: 15px;
+  color: #444;
+}
+
+.campo {
+  margin-bottom: 14px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  color: #555;
+}
+
+.campo input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.hint {
+  font-size: 11px;
+  color: #999;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.btn {
+  width: 100%;
+  padding: 9px;
+  background: #1e3a5f;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.btn:hover {
+  background: #16304f;
+}
+
+.error {
+  color: #c0392b;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.credenciales {
+  margin-top: 18px;
+  font-size: 11px;
+  color: #888;
+  background: #f9f9f9;
+  border: 1px solid #e8e8e8;
+  padding: 10px 14px;
+  border-radius: 4px;
+  width: 340px;
+  line-height: 1.9;
+}
+
+.credenciales b {
+  color: #555;
+}
+
+/* ── Header (dashboards) ── */
+header {
+  background: #1e3a5f;
+  color: white;
+  padding: 13px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .nombre-tienda {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+header .info-usuario {
+  font-size: 13px;
+  color: #b0c4de;
+}
+
+.btn-salir {
+  background: #c0392b;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-salir:hover {
+  background: #a93226;
+}
+
+/* ── Contenido dashboards ── */
+.contenido {
+  padding: 24px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.bienvenida {
+  margin-bottom: 20px;
+}
+
+.bienvenida h2 {
+  font-size: 17px;
+  color: #1e3a5f;
+}
+
+.bienvenida p {
+  font-size: 13px;
+  color: #888;
+  margin-top: 3px;
+}
+
+.seccion {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.seccion h3 {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 12px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #eee;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  background: #f5f5f5;
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  color: #555;
+}
+
+td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.badge-administrador { background: #d6eaf8; color: #1a5276; }
+.badge-vendedor       { background: #d5f5e3; color: #1e8449; }
+.badge-cliente        { background: #fdebd0; color: #935116; }
+
+.stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  flex: 1;
+  min-width: 120px;
+  background: #f5f8ff;
+  border: 1px solid #d6e4f0;
+  border-radius: 5px;
+  padding: 14px;
+  text-align: center;
+}
+
+.stat-item .numero {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1e3a5f;
+}
+
+.stat-item .etiqueta {
+  font-size: 12px;
+  color: #777;
+  margin-top: 4px;
+}
+
+.producto-lista {
+  list-style: none;
+  font-size: 13px;
+}
+
+.producto-lista li {
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.precio {
+  color: #1e8449;
+  font-weight: bold;
+}
+
+.vacio {
+  font-size: 13px;
+  color: #aaa;
+  text-align: center;
+  padding: 16px 0;
+}

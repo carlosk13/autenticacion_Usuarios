@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CompuPartes - Cliente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <script src="sesion.js"></script>
+  <script>
+    var sesion = obtenerSesion();
+    if (!sesion || sesion.tipo !== "cliente") {
+      window.location.href = "index.html";
+    }
+  </script>
+
+  <header>
+    <div class="nombre-tienda">CompuPartes</div>
+    <div class="info-usuario" id="info-usuario"></div>
+    <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
+  </header>
+
+  <div class="contenido">
+    <div class="bienvenida">
+      <h2 id="saludo"></h2>
+      <p>Panel de Cliente</p>
+    </div>
+
+    <div class="seccion">
+      <h3>Catálogo de productos disponibles</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Monitor LED 24"</td>
+            <td>Resolución Full HD, 75Hz</td>
+            <td class="precio">$3,200.00</td>
+          </tr>
+          <tr>
+            <td>Teclado mecánico USB</td>
+            <td>Switches azules, retroiluminado</td>
+            <td class="precio">$650.00</td>
+          </tr>
+          <tr>
+            <td>Mouse inalámbrico</td>
+            <td>2.4GHz, 1600 DPI</td>
+            <td class="precio">$320.00</td>
+          </tr>
+          <tr>
+            <td>Memoria RAM 8GB DDR4</td>
+            <td>3200MHz, compatible con Intel/AMD</td>
+            <td class="precio">$850.00</td>
+          </tr>
+          <tr>
+            <td>Disco SSD 240GB</td>
+            <td>SATA III, 500MB/s lectura</td>
+            <td class="precio">$1,100.00</td>
+          </tr>
+          <tr>
+            <td>Tarjeta gráfica GTX 1650</td>
+            <td>4GB GDDR6, DirectX 12</td>
+            <td class="precio">$5,400.00</td>
+          </tr>
+          <tr>
+            <td>Fuente de poder 500W</td>
+            <td>Certificación 80 Plus</td>
+            <td class="precio">$780.00</td>
+          </tr>
+          <tr>
+            <td>Gabinete ATX</td>
+            <td>Torre media, panel lateral de vidrio</td>
+            <td class="precio">$950.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="seccion">
+      <h3>Mis pedidos</h3>
+      <div class="vacio">Aún no tienes pedidos registrados.</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("saludo").textContent      = "Bienvenido, " + sesion.nombre;
+    document.getElementById("info-usuario").textContent = "Cliente: " + sesion.nombre;
+  </script>
+
+</body>
+</html>

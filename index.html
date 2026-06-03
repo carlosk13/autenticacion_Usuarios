@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CompuPartes - Iniciar sesión</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="login-page">
+    <div class="login-titulo">
+      CompuPartes
+      <span>Accesorios y Componentes de Cómputo</span>
+    </div>
+
+    <div class="card">
+      <h2>Iniciar sesión</h2>
+
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" placeholder="Tu nombre de usuario">
+      </div>
+
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <input type="password" id="contrasena" placeholder="Tu contraseña">
+        <div class="hint">
+          Debe iniciar con mayúscula, contener al menos un número,
+          una minúscula, un carácter especial (!@#$%...) y tener mínimo 8 caracteres.
+        </div>
+      </div>
+
+      <button class="btn" onclick="iniciarSesion()">Entrar</button>
+      <div class="error" id="error"></div>
+    </div>
+
+    <div class="credenciales">
+      <b>Credenciales de prueba:</b><br>
+      admin1 / Admin123! &nbsp;&nbsp; (Administrador)<br>
+      vendedor1 / Vendedor1@ &nbsp; (Vendedor)<br>
+      cliente1 / Cliente1# &nbsp;&nbsp;&nbsp; (Cliente)
+    </div>
+  </div>
+
+  <script src="sesion.js"></script>
+  <script>
+    var sesionActiva = obtenerSesion();
+    if (sesionActiva) {
+      if      (sesionActiva.tipo === "administrador") window.location.href = "admin.html";
+      else if (sesionActiva.tipo === "vendedor")      window.location.href = "vendedor.html";
+      else                                            window.location.href = "cliente.html";
+    }
+
+    function iniciarSesion() {
+      var usuario    = document.getElementById("usuario").value.trim();
+      var contrasena = document.getElementById("contrasena").value;
+      var errorDiv   = document.getElementById("error");
+
+      errorDiv.textContent = "";
+
+      if (!usuario || !contrasena) {
+        errorDiv.textContent = "Por favor completa todos los campos.";
+        return;
+      }
+
+      if (!validarContrasena(contrasena)) {
+        errorDiv.textContent = "La contraseña no cumple el formato requerido.";
+        return;
+      }
+
+      var encontrado = null;
+      for (var i = 0; i < usuarios.length; i++) {
+        if (usuarios[i].usuario === usuario && usuarios[i].contrasena === contrasena) {
+          encontrado = usuarios[i];
+          break;
+        }
+      }
+
+      if (!encontrado) {
+        errorDiv.textContent = "Usuario o contraseña incorrectos.";
+        return;
+      }
+
+      crearSesion({ usuario: encontrado.usuario, nombre: encontrado.nombre, tipo: encontrado.tipo });
+
+      if      (encontrado.tipo === "administrador") window.location.href = "admin.html";
+      else if (encontrado.tipo === "vendedor")      window.location.href = "vendedor.html";
+      else                                          window.location.href = "cliente.html";
+    }
+
+    document.getElementById("contrasena").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") iniciarSesion();
+    });
+  </script>
+
+</body>
+</html>
